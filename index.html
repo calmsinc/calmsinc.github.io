@@ -396,6 +396,94 @@
       .form-thanks h3 { font-size: 1.55rem; font-weight: 900; }
       .form-thanks p { margin-top: 8px; color: #e6defa; }
 
+      /* Intake application */
+      .intake-form { display: grid; gap: 22px; margin-top: 8px; }
+      .intake-form fieldset {
+        margin: 0; border: 2px solid var(--card-border); border-radius: 18px;
+        background: var(--paper); box-shadow: var(--shadow);
+        padding: 8px 22px 24px; min-width: 0;
+      }
+      .intake-form legend {
+        font-size: 1.35rem; font-weight: 900; padding: 14px 0 4px;
+      }
+      .intake-form legend .legend-num { color: var(--purple); }
+      @media (prefers-color-scheme: dark) { .intake-form legend .legend-num { color: var(--blue-light); } }
+      .intake-form .fieldset-note { color: var(--ink-soft); margin-bottom: 16px; }
+      .intake-grid { display: grid; gap: 16px; }
+      @media (min-width: 700px) {
+        .intake-grid { grid-template-columns: 1fr 1fr; }
+        .intake-grid .span-2 { grid-column: 1 / -1; }
+      }
+      .intake-form .form-field input, .intake-form .form-field textarea {
+        border-color: var(--card-border); background: var(--page); color: var(--ink);
+        color-scheme: light dark;
+      }
+      .intake-form .form-field textarea { min-height: 96px; }
+      .intake-form .req { color: var(--coral); font-weight: 900; }
+      .choice-group { border: 0; margin: 0; padding: 0; min-width: 0; }
+      .choice-group + .choice-group, .intake-grid + .choice-group,
+      .choice-group + .intake-grid { margin-top: 20px; }
+      .choice-group legend, .choice-label {
+        font-weight: 900; font-size: 1.02rem; padding: 0; margin-bottom: 10px;
+      }
+      .choices { display: grid; gap: 10px; grid-template-columns: repeat(auto-fit, minmax(205px, 1fr)); }
+      .choices.choices-short { grid-template-columns: repeat(auto-fit, minmax(140px, 1fr)); }
+      .choice {
+        display: flex; align-items: center; gap: 11px;
+        min-height: 52px; padding: 11px 14px; cursor: pointer;
+        border: 2px solid var(--card-border); border-radius: 12px;
+        background: var(--page); font-weight: 700; line-height: 1.35;
+      }
+      .choice:hover { border-color: var(--blue); }
+      .choice input {
+        flex: 0 0 auto; width: 23px; height: 23px; margin: 0;
+        accent-color: var(--purple);
+      }
+      .choice:has(input:checked) { border-color: var(--purple); background: var(--purple-soft); }
+      .choice:has(input:focus-visible) { outline: 3px solid var(--blue); outline-offset: 2px; }
+      .employer-block + .employer-block { margin-top: 22px; }
+      .employer-block h3 { font-size: 1.12rem; font-weight: 900; margin-bottom: 12px; }
+      .cert-panel {
+        border: 3px solid var(--purple); border-radius: 18px;
+        background: var(--purple-soft); padding: 22px;
+      }
+      .cert-panel h2 { font-size: 1.35rem; font-weight: 900; margin-bottom: 12px; }
+      .cert-check {
+        display: flex; gap: 14px; align-items: flex-start; cursor: pointer;
+        font-size: 1.03rem; line-height: 1.6;
+      }
+      .cert-check input {
+        flex: 0 0 auto; width: 28px; height: 28px; margin-top: 3px;
+        accent-color: var(--purple);
+      }
+      .intake-submit {
+        justify-self: start; cursor: pointer; font: inherit;
+        display: inline-flex; align-items: center; justify-content: center;
+        min-height: 56px; padding: 14px 32px; border-radius: 14px;
+        border: 3px solid transparent; background: var(--gold); color: #3a2403;
+        font-weight: 900; font-size: 1.08rem;
+      }
+      .intake-submit:hover, .intake-submit:focus-visible { background: #ffb63e; }
+      .intake-submit[disabled] { opacity: 0.65; cursor: wait; }
+      .intake-status { font-weight: 800; }
+      .intake-status:empty { display: none; }
+      .intake-status-error { color: #b23a2e; }
+      @media (prefers-color-scheme: dark) { .intake-status-error { color: #ffab9e; } }
+      .intake-thanks {
+        text-align: center; padding: 34px 22px; margin-top: 8px;
+        background: var(--paper); border: 2px solid var(--card-border);
+        border-radius: 18px; box-shadow: var(--shadow);
+      }
+      .intake-thanks[hidden], .intake-form[hidden] { display: none; }
+      .intake-thanks .thanks-check {
+        width: 62px; height: 62px; border-radius: 50%; margin: 0 auto 16px;
+        background: var(--blue); color: #081c2c;
+        display: flex; align-items: center; justify-content: center;
+      }
+      .intake-thanks .thanks-check svg { width: 32px; height: 32px; }
+      .intake-thanks h2 { font-size: 1.6rem; font-weight: 900; }
+      .intake-thanks p { margin-top: 8px; color: var(--ink-soft); }
+
       footer {
         padding: 30px 0 40px; text-align: center;
         color: var(--ink-soft); font-size: 1rem;
@@ -419,6 +507,7 @@
         <a href="#about">Who We Help</a>
         <a href="#services">Services</a>
         <a href="#get-started">Get Started</a>
+        <a href="#intake">Intake Application</a>
         <a href="#contact" class="nav-cta">Contact</a>
       </div>
     </nav>
@@ -637,6 +726,404 @@
           <figcaption>Your resume, built with help &mdash; on paper and on the computer.</figcaption>
         </figure>
 
+        <p class="page-next"><a href="#intake">Next: Fill Out the Intake Application &rarr;</a></p>
+      </div>
+    </section>
+
+    <!-- INTAKE APPLICATION PAGE -->
+    <section class="page" id="intake" data-title="Intake Application — CALMS INC">
+      <div class="wrap">
+        <div class="section-head">
+          <div class="rule"></div>
+          <h1 tabindex="-1">Intake <span class="accent">Application</span></h1>
+          <p>
+            Ready to get started with CALMS INC? Fill this out and send it to us.
+            Answer what you can &mdash; when we meet, we will have you sign a paper
+            copy for your file.
+          </p>
+        </div>
+
+        <form class="intake-form" id="intake-form" action="https://formsubmit.co/bennettj.calmsgroup@gmail.com" method="POST">
+          <input type="hidden" name="_subject" value="New CALMS INC intake application" />
+          <input type="hidden" name="_template" value="table" />
+          <input type="text" name="_honey" tabindex="-1" autocomplete="off" aria-hidden="true" style="display:none" />
+
+          <fieldset>
+            <legend><span class="legend-num">1.</span> Personal Information</legend>
+            <div class="intake-grid">
+              <div class="form-field">
+                <label for="intake-name">Name <span class="req" aria-hidden="true">*</span></label>
+                <input id="intake-name" name="Name" type="text" autocomplete="name" required />
+              </div>
+              <div class="form-field">
+                <label for="intake-date">Date <span class="req" aria-hidden="true">*</span></label>
+                <input id="intake-date" name="Date" type="date" required />
+              </div>
+              <div class="form-field span-2">
+                <label for="intake-address">Address</label>
+                <input id="intake-address" name="Address" type="text" autocomplete="street-address" />
+              </div>
+              <div class="form-field">
+                <label for="intake-city-state">City / State</label>
+                <input id="intake-city-state" name="City / State" type="text" autocomplete="address-level2" />
+              </div>
+              <div class="form-field">
+                <label for="intake-zip">ZIP Code</label>
+                <input id="intake-zip" name="ZIP Code" type="text" inputmode="numeric" autocomplete="postal-code" />
+              </div>
+              <div class="form-field">
+                <label for="intake-email">Email</label>
+                <input id="intake-email" name="Email" type="email" autocomplete="email" />
+              </div>
+              <div class="form-field">
+                <label for="intake-phone">Phone <span class="req" aria-hidden="true">*</span></label>
+                <input id="intake-phone" name="Phone" type="tel" autocomplete="tel" required />
+              </div>
+              <div class="form-field">
+                <label for="intake-dob">Date of Birth</label>
+                <input id="intake-dob" name="Date of Birth" type="date" autocomplete="bday" />
+              </div>
+            </div>
+          </fieldset>
+
+          <fieldset>
+            <legend><span class="legend-num">2.</span> About You</legend>
+
+            <fieldset class="choice-group">
+              <legend>Ethnicity</legend>
+              <div class="choices">
+                <label class="choice"><input type="checkbox" name="Ethnicity" value="White" /> White</label>
+                <label class="choice"><input type="checkbox" name="Ethnicity" value="Black" /> Black</label>
+                <label class="choice"><input type="checkbox" name="Ethnicity" value="Hispanic" /> Hispanic</label>
+                <label class="choice"><input type="checkbox" name="Ethnicity" value="Multi-Racial" /> Multi-Racial</label>
+                <label class="choice"><input type="checkbox" name="Ethnicity" value="Asian" /> Asian</label>
+                <label class="choice"><input type="checkbox" name="Ethnicity" value="Native American" /> Native American</label>
+                <label class="choice"><input type="checkbox" name="Ethnicity" value="Native / Other Pacific Islander" /> Native / Other Pacific Islander</label>
+                <label class="choice"><input type="checkbox" name="Ethnicity" value="Other" /> Other</label>
+                <label class="choice"><input type="checkbox" name="Ethnicity" value="Unknown / Unreported" /> Unknown / Unreported</label>
+              </div>
+            </fieldset>
+
+            <fieldset class="choice-group">
+              <legend>Sex</legend>
+              <div class="choices choices-short">
+                <label class="choice"><input type="radio" name="Sex" value="Male" /> Male</label>
+                <label class="choice"><input type="radio" name="Sex" value="Female" /> Female</label>
+              </div>
+            </fieldset>
+
+            <fieldset class="choice-group">
+              <legend>Veteran</legend>
+              <div class="choices choices-short">
+                <label class="choice"><input type="radio" name="Veteran" value="Yes" /> Yes</label>
+                <label class="choice"><input type="radio" name="Veteran" value="No" /> No</label>
+              </div>
+            </fieldset>
+
+            <fieldset class="choice-group">
+              <legend>Honorable Discharge</legend>
+              <div class="choices choices-short">
+                <label class="choice"><input type="radio" name="Honorable Discharge" value="Yes" /> Yes</label>
+                <label class="choice"><input type="radio" name="Honorable Discharge" value="No" /> No</label>
+              </div>
+            </fieldset>
+
+            <fieldset class="choice-group">
+              <legend>Marital Status</legend>
+              <div class="choices">
+                <label class="choice"><input type="radio" name="Marital Status" value="Single" /> Single</label>
+                <label class="choice"><input type="radio" name="Marital Status" value="Married" /> Married</label>
+                <label class="choice"><input type="radio" name="Marital Status" value="Divorced" /> Divorced</label>
+                <label class="choice"><input type="radio" name="Marital Status" value="Widowed" /> Widowed</label>
+                <label class="choice"><input type="radio" name="Marital Status" value="Living with Someone" /> Living with Someone</label>
+                <label class="choice"><input type="radio" name="Marital Status" value="Separated" /> Separated</label>
+              </div>
+            </fieldset>
+
+            <div class="intake-grid">
+              <div class="form-field">
+                <label for="intake-adults">Number of Adults in Household</label>
+                <input id="intake-adults" name="Number of Adults in Household" type="number" min="0" inputmode="numeric" />
+              </div>
+              <div class="form-field">
+                <label for="intake-dependents">Number of Dependents in Household</label>
+                <input id="intake-dependents" name="Number of Dependents in Household" type="number" min="0" inputmode="numeric" />
+              </div>
+            </div>
+
+            <fieldset class="choice-group">
+              <legend>Educational Level</legend>
+              <div class="choices">
+                <label class="choice"><input type="checkbox" name="Educational Level" value="Less Than High School" /> Less Than High School</label>
+                <label class="choice"><input type="checkbox" name="Educational Level" value="High School Diploma" /> High School Diploma</label>
+                <label class="choice"><input type="checkbox" name="Educational Level" value="GED / Equivalency" /> GED / Equivalency</label>
+                <label class="choice"><input type="checkbox" name="Educational Level" value="Vocational Training" /> Vocational Training</label>
+                <label class="choice"><input type="checkbox" name="Educational Level" value="Bachelor's Degree or Higher" /> Bachelor&rsquo;s Degree or Higher</label>
+                <label class="choice"><input type="checkbox" name="Educational Level" value="Certifications" /> Certifications</label>
+              </div>
+            </fieldset>
+
+            <div class="intake-grid">
+              <div class="form-field">
+                <label for="intake-highest-grade">Highest Grade Completed (if less than high school)</label>
+                <input id="intake-highest-grade" name="Highest Grade Completed" type="text" />
+              </div>
+              <div class="form-field">
+                <label for="intake-education-comments">Comments</label>
+                <textarea id="intake-education-comments" name="Education Comments"></textarea>
+              </div>
+            </div>
+          </fieldset>
+
+          <fieldset>
+            <legend><span class="legend-num">3.</span> Education &amp; What You Need</legend>
+
+            <fieldset class="choice-group">
+              <legend>Check which categories apply to you</legend>
+              <div class="choices">
+                <label class="choice"><input type="checkbox" name="Categories That Apply" value="Looking for a job" /> Looking for a job</label>
+                <label class="choice"><input type="checkbox" name="Categories That Apply" value="Education and Training Programs" /> Education and Training Programs</label>
+                <label class="choice"><input type="checkbox" name="Categories That Apply" value="GED / High School Equivalent" /> GED / High School Equivalent</label>
+                <label class="choice"><input type="checkbox" name="Categories That Apply" value="Workplace Readiness Services (resume, etc.)" /> Workplace Readiness Services (resume, etc.)</label>
+                <label class="choice"><input type="checkbox" name="Categories That Apply" value="English for Speakers of Other Languages" /> English for Speakers of Other Languages</label>
+              </div>
+            </fieldset>
+
+            <fieldset class="choice-group">
+              <legend>Do you or a household member receive any of the following?</legend>
+              <div class="choices">
+                <label class="choice"><input type="checkbox" name="Benefits Received" value="SNAP" /> SNAP</label>
+                <label class="choice"><input type="checkbox" name="Benefits Received" value="TANF" /> TANF</label>
+                <label class="choice"><input type="checkbox" name="Benefits Received" value="Social Security Disability Income (SSDI)" /> Social Security Disability Income (SSDI)</label>
+                <label class="choice"><input type="checkbox" name="Benefits Received" value="Supplemental Security Income (SSI)" /> Supplemental Security Income (SSI)</label>
+                <label class="choice"><input type="checkbox" name="Benefits Received" value="Vocational Rehabilitation Services (VR)" /> Vocational Rehabilitation Services (VR)</label>
+                <label class="choice"><input type="checkbox" name="Benefits Received" value="Other" /> Other</label>
+              </div>
+            </fieldset>
+
+            <div class="intake-grid">
+              <div class="form-field">
+                <label for="intake-benefits-other">Other benefits (please list)</label>
+                <input id="intake-benefits-other" name="Other Benefits" type="text" />
+              </div>
+            </div>
+
+            <fieldset class="choice-group">
+              <legend>Personal / Social / Economic Hurdles</legend>
+              <div class="choices">
+                <label class="choice"><input type="checkbox" name="Personal / Social / Economic Hurdles" value="Lack HS / GED" /> Lack HS / GED</label>
+                <label class="choice"><input type="checkbox" name="Personal / Social / Economic Hurdles" value="Alcohol / Drugs" /> Alcohol / Drugs</label>
+                <label class="choice"><input type="checkbox" name="Personal / Social / Economic Hurdles" value="At Risk Youth" /> At Risk Youth</label>
+                <label class="choice"><input type="checkbox" name="Personal / Social / Economic Hurdles" value="Physical Impairment" /> Physical Impairment</label>
+                <label class="choice"><input type="checkbox" name="Personal / Social / Economic Hurdles" value="Lack Significant Work History" /> Lack Significant Work History</label>
+                <label class="choice"><input type="checkbox" name="Personal / Social / Economic Hurdles" value="Ex-Offender / Offender" /> Ex-Offender / Offender</label>
+                <label class="choice"><input type="checkbox" name="Personal / Social / Economic Hurdles" value="Domestic Violence" /> Domestic Violence</label>
+                <label class="choice"><input type="checkbox" name="Personal / Social / Economic Hurdles" value="Homeless" /> Homeless</label>
+                <label class="choice"><input type="checkbox" name="Personal / Social / Economic Hurdles" value="Lack Transportation" /> Lack Transportation</label>
+                <label class="choice"><input type="checkbox" name="Personal / Social / Economic Hurdles" value="Other" /> Other</label>
+              </div>
+            </fieldset>
+
+            <div class="intake-grid">
+              <div class="form-field">
+                <label for="intake-hurdles-other">Other hurdles (please list)</label>
+                <input id="intake-hurdles-other" name="Other Hurdles" type="text" />
+              </div>
+            </div>
+          </fieldset>
+
+          <fieldset>
+            <legend><span class="legend-num">4.</span> Referral Source</legend>
+            <fieldset class="choice-group">
+              <legend>How were you referred to CALMS INC?</legend>
+              <div class="choices">
+                <label class="choice"><input type="checkbox" name="Referral Source" value="Corrections / Justice System" /> Corrections / Justice System</label>
+                <label class="choice"><input type="checkbox" name="Referral Source" value="SSVF" /> SSVF</label>
+                <label class="choice"><input type="checkbox" name="Referral Source" value="EOA" /> EOA</label>
+                <label class="choice"><input type="checkbox" name="Referral Source" value="DSS" /> DSS</label>
+                <label class="choice"><input type="checkbox" name="Referral Source" value="DHR" /> DHR</label>
+                <label class="choice"><input type="checkbox" name="Referral Source" value="DHS" /> DHS</label>
+                <label class="choice"><input type="checkbox" name="Referral Source" value="SSA" /> SSA</label>
+                <label class="choice"><input type="checkbox" name="Referral Source" value="GVRA" /> GVRA</label>
+                <label class="choice"><input type="checkbox" name="Referral Source" value="TANF" /> TANF</label>
+                <label class="choice"><input type="checkbox" name="Referral Source" value="VA" /> VA</label>
+                <label class="choice"><input type="checkbox" name="Referral Source" value="WIOA" /> WIOA</label>
+                <label class="choice"><input type="checkbox" name="Referral Source" value="Private Pay / Self-Referral" /> Private Pay / Self-Referral</label>
+                <label class="choice"><input type="checkbox" name="Referral Source" value="Ability One" /> Ability One</label>
+                <label class="choice"><input type="checkbox" name="Referral Source" value="SNAP Works / SNAP2Work" /> SNAP Works / SNAP2Work</label>
+                <label class="choice"><input type="checkbox" name="Referral Source" value="HCE" /> HCE</label>
+                <label class="choice"><input type="checkbox" name="Referral Source" value="Other" /> Other</label>
+              </div>
+            </fieldset>
+            <div class="intake-grid">
+              <div class="form-field">
+                <label for="intake-referral-other">Other referral source (please list)</label>
+                <input id="intake-referral-other" name="Other Referral Source" type="text" />
+              </div>
+            </div>
+          </fieldset>
+
+          <fieldset>
+            <legend><span class="legend-num">5.</span> Employment</legend>
+
+            <fieldset class="choice-group">
+              <legend>Employment Status</legend>
+              <div class="choices choices-short">
+                <label class="choice"><input type="radio" name="Employment Status" value="Full-Time" /> Full-Time</label>
+                <label class="choice"><input type="radio" name="Employment Status" value="Part Time" /> Part Time</label>
+                <label class="choice"><input type="radio" name="Employment Status" value="Unemployed" /> Unemployed</label>
+              </div>
+            </fieldset>
+
+            <div class="intake-grid">
+              <div class="form-field">
+                <label for="intake-unemployed-how-long">If unemployed, how long?</label>
+                <input id="intake-unemployed-how-long" name="If Unemployed, How Long" type="text" />
+              </div>
+            </div>
+
+            <fieldset class="choice-group">
+              <legend>Has your employment status been affected by COVID-19?</legend>
+              <div class="choices choices-short">
+                <label class="choice"><input type="radio" name="Employment Affected by COVID-19" value="Yes" /> Yes</label>
+                <label class="choice"><input type="radio" name="Employment Affected by COVID-19" value="No" /> No</label>
+              </div>
+            </fieldset>
+
+            <div class="employer-block">
+              <h3>Employer 1</h3>
+              <div class="intake-grid">
+                <div class="form-field">
+                  <label for="intake-employer-1">Employer</label>
+                  <input id="intake-employer-1" name="Employer 1" type="text" />
+                </div>
+                <div class="form-field">
+                  <label for="intake-employer-1-dates">Dates Employed</label>
+                  <input id="intake-employer-1-dates" name="Employer 1 Dates Employed" type="text" />
+                </div>
+                <div class="form-field">
+                  <label for="intake-employer-1-title">Title</label>
+                  <input id="intake-employer-1-title" name="Employer 1 Title" type="text" />
+                </div>
+                <div class="form-field">
+                  <label for="intake-employer-1-wage">Wage ($)</label>
+                  <input id="intake-employer-1-wage" name="Employer 1 Wage" type="text" inputmode="decimal" />
+                </div>
+                <div class="form-field span-2">
+                  <label for="intake-employer-1-reason">Reason for Leaving</label>
+                  <input id="intake-employer-1-reason" name="Employer 1 Reason for Leaving" type="text" />
+                </div>
+              </div>
+            </div>
+
+            <div class="employer-block">
+              <h3>Employer 2</h3>
+              <div class="intake-grid">
+                <div class="form-field">
+                  <label for="intake-employer-2">Employer</label>
+                  <input id="intake-employer-2" name="Employer 2" type="text" />
+                </div>
+                <div class="form-field">
+                  <label for="intake-employer-2-dates">Dates Employed</label>
+                  <input id="intake-employer-2-dates" name="Employer 2 Dates Employed" type="text" />
+                </div>
+                <div class="form-field">
+                  <label for="intake-employer-2-title">Title</label>
+                  <input id="intake-employer-2-title" name="Employer 2 Title" type="text" />
+                </div>
+                <div class="form-field">
+                  <label for="intake-employer-2-wage">Wage ($)</label>
+                  <input id="intake-employer-2-wage" name="Employer 2 Wage" type="text" inputmode="decimal" />
+                </div>
+                <div class="form-field span-2">
+                  <label for="intake-employer-2-reason">Reason for Leaving</label>
+                  <input id="intake-employer-2-reason" name="Employer 2 Reason for Leaving" type="text" />
+                </div>
+              </div>
+            </div>
+
+            <fieldset class="choice-group">
+              <legend>Reliable transportation?</legend>
+              <div class="choices choices-short">
+                <label class="choice"><input type="radio" name="Reliable Transportation" value="Yes" /> Yes</label>
+                <label class="choice"><input type="radio" name="Reliable Transportation" value="No" /> No</label>
+              </div>
+            </fieldset>
+
+            <fieldset class="choice-group">
+              <legend>How do you travel?</legend>
+              <div class="choices choices-short">
+                <label class="choice"><input type="checkbox" name="How Do You Travel" value="Car" /> Car</label>
+                <label class="choice"><input type="checkbox" name="How Do You Travel" value="Bus / Walk" /> Bus / Walk</label>
+              </div>
+            </fieldset>
+
+            <div class="intake-grid">
+              <div class="form-field">
+                <label for="intake-travel-distance">How far are you willing to travel for work?</label>
+                <input id="intake-travel-distance" name="How Far Willing to Travel for Work" type="text" />
+              </div>
+            </div>
+
+            <fieldset class="choice-group">
+              <legend>Have you ever been arrested or convicted of a crime?</legend>
+              <div class="choices choices-short">
+                <label class="choice"><input type="checkbox" name="Arrested or Convicted" value="Felony" /> Felony</label>
+                <label class="choice"><input type="checkbox" name="Arrested or Convicted" value="Misdemeanor" /> Misdemeanor</label>
+                <label class="choice"><input type="checkbox" name="Arrested or Convicted" value="No" /> No</label>
+              </div>
+            </fieldset>
+
+            <fieldset class="choice-group">
+              <legend>Preference for Unsubsidized Employment</legend>
+              <div class="choices">
+                <label class="choice"><input type="checkbox" name="Employment Preference" value="Part time" /> Part time</label>
+                <label class="choice"><input type="checkbox" name="Employment Preference" value="Full time" /> Full time</label>
+                <label class="choice"><input type="checkbox" name="Employment Preference" value="Morning" /> Morning</label>
+                <label class="choice"><input type="checkbox" name="Employment Preference" value="Afternoon" /> Afternoon</label>
+                <label class="choice"><input type="checkbox" name="Employment Preference" value="Weekdays (Mon–Fri)" /> Weekdays (Mon&ndash;Fri)</label>
+                <label class="choice"><input type="checkbox" name="Employment Preference" value="Weekends (Only)" /> Weekends (Only)</label>
+                <label class="choice"><input type="checkbox" name="Employment Preference" value="Flexibility" /> Flexibility</label>
+                <label class="choice"><input type="checkbox" name="Employment Preference" value="Has a valid driver's license" /> Has a valid driver&rsquo;s license</label>
+              </div>
+            </fieldset>
+          </fieldset>
+
+          <fieldset>
+            <legend><span class="legend-num">6.</span> Referred Program &mdash; CALMS INC Services</legend>
+            <p class="fieldset-note">Check the services you would like.</p>
+            <fieldset class="choice-group">
+              <legend class="choice-label">Services Wanted</legend>
+              <div class="choices">
+                <label class="choice"><input type="checkbox" name="Services Wanted" value="Soft Skills" /> Soft Skills</label>
+                <label class="choice"><input type="checkbox" name="Services Wanted" value="Job Application Help" /> Job Application Help</label>
+                <label class="choice"><input type="checkbox" name="Services Wanted" value="Resume Assistance" /> Resume Assistance</label>
+                <label class="choice"><input type="checkbox" name="Services Wanted" value="Expungement Referral (Second Chance Desk of Augusta)" /> Expungement Referral (Second Chance Desk of Augusta)</label>
+                <label class="choice"><input type="checkbox" name="Services Wanted" value="Career Services" /> Career Services</label>
+              </div>
+            </fieldset>
+          </fieldset>
+
+          <div class="cert-panel">
+            <h2>7. Certification</h2>
+            <label class="cert-check" for="intake-certification">
+              <input id="intake-certification" name="Certification" type="checkbox" value="Agreed" required />
+              <span>I approve the release of information to CALMS INC. I certify that the information provided above is true to the best of my knowledge. I am aware that such information is subject to review and verification and that I may have to provide documents to support this application. I am aware that if I am deemed ineligible after enrolling, my termination may be immediate. I understand that the Program requires regular follow-up for 12 months after program completion and I agree to cooperate with such inquiries from a CALMS INC staff member. <span class="req" aria-hidden="true">*</span></span>
+            </label>
+          </div>
+
+          <p class="intake-status" id="intake-status" role="status" aria-live="polite"></p>
+          <button class="intake-submit" id="intake-submit" type="submit">Send Application</button>
+        </form>
+
+        <div class="intake-thanks" id="intake-thanks" hidden tabindex="-1">
+          <span class="thanks-check" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6L9 17l-5-5"/></svg>
+          </span>
+          <h2>Thank you!</h2>
+          <p>Your intake application has been sent. We&rsquo;ll be in touch soon.</p>
+        </div>
+
         <p class="page-next"><a href="#contact">Next: Talk to Us &rarr;</a></p>
       </div>
     </section>
@@ -707,6 +1194,7 @@
           <a href="#about">Who We Help</a>
           <a href="#services">Services</a>
           <a href="#get-started">Get Started</a>
+          <a href="#intake">Intake Application</a>
           <a href="#contact">Contact</a>
         </nav>
         <p class="foot-name">CALMS INC &middot; Augusta, Georgia</p>
@@ -803,6 +1291,71 @@
                 status.classList.add("form-status-error");
                 submitButton.disabled = false;
                 submitButton.textContent = "Send Message";
+              });
+          });
+        }
+
+        var intakeForm = document.getElementById("intake-form");
+        if (intakeForm) {
+          var intakeDate = document.getElementById("intake-date");
+          if (intakeDate && !intakeDate.value) {
+            var today = new Date();
+            var month = String(today.getMonth() + 1).padStart(2, "0");
+            var day = String(today.getDate()).padStart(2, "0");
+            intakeDate.value = today.getFullYear() + "-" + month + "-" + day;
+          }
+
+          intakeForm.addEventListener("submit", function (event) {
+            event.preventDefault();
+            var status = document.getElementById("intake-status");
+            var submitButton = document.getElementById("intake-submit");
+            var thanks = document.getElementById("intake-thanks");
+            status.textContent = "";
+            status.classList.remove("intake-status-error");
+            submitButton.disabled = true;
+            submitButton.textContent = "Sending…";
+
+            var data = {};
+            new FormData(intakeForm).forEach(function (value, key) {
+              if (key === "_honey" && !value) return;
+              if (data[key]) {
+                data[key] = data[key] + ", " + value;
+              } else {
+                data[key] = value;
+              }
+            });
+            var applicantName = document.getElementById("intake-name").value.trim();
+            data._subject = applicantName
+              ? "New CALMS INC intake application — " + applicantName
+              : "New CALMS INC intake application";
+            data._template = "table";
+
+            fetch("https://formsubmit.co/ajax/bennettj.calmsgroup@gmail.com", {
+              method: "POST",
+              headers: {
+                "Content-Type": "application/json",
+                "Accept": "application/json"
+              },
+              body: JSON.stringify(data)
+            })
+              .then(function (response) {
+                return response.json().then(function (result) {
+                  if (!response.ok || !(result.success === true || result.success === "true")) {
+                    throw new Error("FormSubmit did not accept the application.");
+                  }
+                });
+              })
+              .then(function () {
+                intakeForm.reset();
+                intakeForm.hidden = true;
+                thanks.hidden = false;
+                thanks.focus();
+              })
+              .catch(function () {
+                status.textContent = "Sorry, your application didn't go through. Please try again in a moment.";
+                status.classList.add("intake-status-error");
+                submitButton.disabled = false;
+                submitButton.textContent = "Send Application";
               });
           });
         }
