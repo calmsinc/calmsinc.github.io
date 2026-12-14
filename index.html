@@ -1018,7 +1018,7 @@
       .foot-tag { margin-top: 16px; font-family: var(--serif); font-style: italic; font-size: 1.15rem; color: #e9e2fa; max-width: 26em; }
     </style>
   </head>
-  <body class="give-page-active">
+  <body>
 
     <header class="site-header">
       <div class="wrap">
@@ -1047,7 +1047,7 @@
     <!-- PREVIEW ONLY: this preview opens on the new Give page so it
          can be reviewed first. Before publishing, make Home the
          active page again and restore "home" as the router default. -->
-    <div class="page" id="home" hidden data-title="CALMS INC — Augusta, Georgia">
+    <div class="page active" id="home" data-title="CALMS INC — Augusta, Georgia">
       <div class="motion-layer home-motion" aria-hidden="true">
         <span class="particle" style="--x:5%;--s:5px;--t:14s;--dl:-3s;--sw:16px;--o:.8"></span>
         <span class="particle" style="--x:11%;--s:3px;--t:11s;--dl:-8s;--sw:-12px;--o:.6"></span>
@@ -1658,7 +1658,7 @@
     </section>
 
     <!-- GIVE PAGE (PREVIEW) -->
-    <section class="page active give" id="give" data-title="Give — CALMS INC">
+    <section class="page give" id="give" hidden data-title="Give — CALMS INC">
       <div class="motion-layer page-motion" aria-hidden="true">
         <span class="seed" style="--x:4%;--s:34px;--t:44s;--dl:-8s;--drift:120px;--o:.62"><svg viewBox="0 0 48 64" focusable="false"><g stroke="#8fd0f2" stroke-width="1.7" stroke-linecap="round"><path d="M24 30 L24 6 M24 30 L12 10 M24 30 L36 10 M24 30 L6 20 M24 30 L42 20 M24 30 L16 5 M24 30 L32 5"/></g><g fill="#e0a32e"><circle cx="24" cy="5" r="2.4"/><circle cx="11" cy="9" r="2.2"/><circle cx="37" cy="9" r="2.2"/><circle cx="5" cy="19" r="2"/><circle cx="43" cy="19" r="2"/><circle cx="15" cy="4" r="2"/><circle cx="33" cy="4" r="2"/></g><path d="M24 30 C23 42 22 52 19 62" fill="none" stroke="#7b4bd6" stroke-width="2" stroke-linecap="round"/><ellipse cx="24" cy="33" rx="3.2" ry="5" fill="#4c1d95"/></svg></span>
         <span class="seed" style="--x:16%;--s:26px;--t:52s;--dl:-30s;--drift:90px;--o:.5"><svg viewBox="0 0 48 64" focusable="false"><g stroke="#c9b8f0" stroke-width="1.7" stroke-linecap="round"><path d="M24 30 L24 6 M24 30 L12 10 M24 30 L36 10 M24 30 L6 20 M24 30 L42 20 M24 30 L16 5 M24 30 L32 5"/></g><g fill="#8fd0f2"><circle cx="24" cy="5" r="2.4"/><circle cx="11" cy="9" r="2.2"/><circle cx="37" cy="9" r="2.2"/><circle cx="5" cy="19" r="2"/><circle cx="43" cy="19" r="2"/><circle cx="15" cy="4" r="2"/><circle cx="33" cy="4" r="2"/></g><path d="M24 30 C23 42 22 52 19 62" fill="none" stroke="#1b7fb8" stroke-width="2" stroke-linecap="round"/><ellipse cx="24" cy="33" rx="3.2" ry="5" fill="#2b1159"/></svg></span>
@@ -1902,7 +1902,7 @@
           }
           /* PREVIEW ONLY: open on the Give page for review.
              Restore "home" here before publishing. */
-          return "give";
+          return "home";
         }
 
         function showPage(id, moveFocus) {
