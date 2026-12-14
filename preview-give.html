@@ -907,39 +907,6 @@
         .qr-frame { max-width: 248px; padding: 13px; }
       }
 
-      /* What a gift covers */
-      .give-amounts { margin-top: 64px; }
-      .give-amounts h2 { font-size: clamp(1.8rem, 5vw, 2.4rem); }
-      .give-amounts h2 .accent { font-style: italic; color: var(--purple); }
-      .give-amounts .amounts-intro { margin-top: 12px; font-size: 1.09rem; color: var(--ink-soft); max-width: 42em; }
-      .amount-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; margin-top: 28px; }
-      @media (min-width: 980px) { .amount-grid { grid-template-columns: repeat(4, 1fr); gap: 20px; } }
-      .gift-card {
-        font: inherit; text-align: left; cursor: pointer;
-        background: var(--paper); border: 1.5px solid var(--card-border);
-        border-radius: 14px; padding: 22px 20px; color: var(--ink);
-        display: flex; flex-direction: column; gap: 7px;
-        transition: border-color 0.15s ease, box-shadow 0.15s ease, background 0.15s ease;
-      }
-      .gift-card:hover { border-color: var(--blue); }
-      .gift-card[aria-pressed="true"] {
-        border-color: var(--gold); background: var(--purple-soft);
-        box-shadow: 0 10px 24px rgba(43, 17, 89, 0.13);
-      }
-      .gift-amount { font-family: var(--serif); font-size: 2rem; font-weight: 700; line-height: 1; color: var(--purple); }
-      .gift-name {
-        font-size: 0.83rem; font-weight: 700; letter-spacing: 0.13em;
-        text-transform: uppercase; color: var(--blue);
-      }
-      .gift-text { font-size: 0.99rem; line-height: 1.55; color: var(--ink-soft); }
-      @media (max-width: 560px) {
-        .give-amounts { margin-top: 48px; }
-        .amount-grid { gap: 12px; }
-        .gift-card { padding: 17px 15px; }
-        .gift-amount { font-size: 1.65rem; }
-        .gift-text { font-size: 0.94rem; }
-      }
-
       /* Donation form preview + reassurance */
       .give-bottom { display: grid; gap: 24px; margin-top: 56px; align-items: start; }
       @media (min-width: 940px) { .give-bottom { grid-template-columns: 1.08fr 0.92fr; gap: 32px; } }
@@ -975,15 +942,6 @@
       @media (prefers-color-scheme: dark) {
         .freq-toggle button[aria-pressed="true"] { background: var(--blue); color: #150e28; }
       }
-      .chip-row { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 16px; }
-      .amount-chip {
-        font: inherit; font-weight: 700; font-size: 1.02rem; cursor: pointer;
-        min-height: 50px; padding: 10px 18px; border-radius: 999px;
-        background: var(--paper); color: var(--ink);
-        border: 1.5px solid var(--card-border);
-      }
-      .amount-chip:hover { border-color: var(--blue); }
-      .amount-chip[aria-pressed="true"] { background: var(--gold); border-color: var(--gold); color: #2e1d02; }
       .give-other { margin-top: 16px; display: grid; gap: 7px; }
       .give-other label { font-weight: 700; font-size: 0.98rem; }
       .give-other input {
@@ -1010,7 +968,6 @@
       @media (max-width: 560px) {
         .give-form-panel { padding: 26px 20px; }
         .give-embed { padding: 18px 16px; }
-        .amount-chip { padding: 10px 15px; }
       }
       .give-trust {
         background: var(--purple-deep); color: #fff; border-radius: 16px;
@@ -1706,7 +1663,7 @@
       <div class="wrap">
         <p class="give-preview-note">
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7-10-7-10-7z"/><circle cx="12" cy="12" r="3"/></svg>
-          <span><strong>Preview only.</strong> Online giving isn&rsquo;t connected yet, so no gift can be made from this page today. This is how the page will look &mdash; QR code, amounts, and all &mdash; once it&rsquo;s ready.</span>
+          <span><strong>Preview only.</strong> Online giving isn&rsquo;t connected yet, so no gift can be made from this page today. This is how the page will look &mdash; QR code and all &mdash; once it&rsquo;s ready.</span>
         </p>
 
         <div class="give-grid">
@@ -1737,7 +1694,7 @@
               </li>
               <li>
                 <span class="dot" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6L9 17l-5-5"/></svg></span>
-                Small is fine. A bus pass can be the difference between missing an interview and getting the job.
+                Small is fine. Give whatever amount feels right to you.
               </li>
             </ul>
           </div>
@@ -1787,44 +1744,13 @@
           </div>
         </div>
 
-        <div class="give-amounts">
-          <div class="rule"></div>
-          <h2>What your gift <span class="accent">can cover</span></h2>
-          <p class="amounts-intro">
-            These are the real costs of doing this work &mdash; the same ones I carry myself
-            today. Tap an amount to see it in the form below. Any amount helps, and every
-            dollar stays here in Augusta.
-          </p>
-          <div class="amount-grid">
-            <button type="button" class="gift-card" data-amount="25" data-cover="bus passes, so someone coming home can get to job interviews and appointments" aria-pressed="false">
-              <span class="gift-amount">$25</span>
-              <span class="gift-name">Bus Passes</span>
-              <span class="gift-text">Helps someone get to job interviews and appointments across Augusta.</span>
-            </button>
-            <button type="button" class="gift-card" data-amount="50" data-cover="printing resumes and program materials" aria-pressed="true">
-              <span class="gift-amount">$50</span>
-              <span class="gift-name">Printing</span>
-              <span class="gift-text">Resumes and program materials, printed and in hand for the next application.</span>
-            </button>
-            <button type="button" class="gift-card" data-amount="100" data-cover="phone service, so clients can always reach me" aria-pressed="false">
-              <span class="gift-amount">$100</span>
-              <span class="gift-name">Phone Service</span>
-              <span class="gift-text">Keeps a line open so clients can reach me when they need help.</span>
-            </button>
-            <button type="button" class="gift-card" data-amount="200" data-cover="gas to meet clients and employers around Augusta" aria-pressed="false">
-              <span class="gift-amount">$200</span>
-              <span class="gift-name">Gas &amp; Travel</span>
-              <span class="gift-text">Meeting clients and employers around Augusta, face to face.</span>
-            </button>
-          </div>
-        </div>
-
         <div class="give-bottom">
           <div class="give-form-panel">
             <h2>Give <span class="accent">online</span></h2>
             <p class="form-intro">
               Once giving is connected, the secure donation form will live right here,
               inside this page &mdash; no sending you off somewhere that looks unrelated.
+              Give whatever amount you want, one time or monthly.
             </p>
             <div class="give-embed">
               <p class="give-embed-label">Donation form preview</p>
@@ -1832,19 +1758,12 @@
                 <button type="button" data-freq="one-time" aria-pressed="true">One time</button>
                 <button type="button" data-freq="monthly" aria-pressed="false">Monthly</button>
               </div>
-              <div class="chip-row" role="group" aria-label="Gift amount">
-                <button type="button" class="amount-chip" data-amount="25" aria-pressed="false">$25</button>
-                <button type="button" class="amount-chip" data-amount="50" aria-pressed="true">$50</button>
-                <button type="button" class="amount-chip" data-amount="100" aria-pressed="false">$100</button>
-                <button type="button" class="amount-chip" data-amount="200" aria-pressed="false">$200</button>
-                <button type="button" class="amount-chip" data-amount="400" aria-pressed="false">$400</button>
-              </div>
               <div class="give-other">
-                <label for="give-other-amount">Or another amount</label>
+                <label for="give-other-amount">Your amount</label>
                 <input id="give-other-amount" type="number" min="1" step="1" inputmode="numeric" placeholder="$" />
               </div>
               <p class="give-summary" id="give-summary" role="status" aria-live="polite">
-                A $50 one-time gift helps cover printing resumes and program materials.
+                Give whatever amount you want, one time or monthly.
               </p>
               <button type="button" class="give-submit" disabled>Giving opens soon &mdash; preview only</button>
             </div>
@@ -1860,7 +1779,7 @@
             <ul>
               <li>
                 <span class="dot" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6L9 17l-5-5"/></svg></span>
-                <span><strong>Straight to the work.</strong> Bus passes, printing, phone service, and gas &mdash; the basic tools of helping people come home.</span>
+                <span><strong>Straight to the work.</strong> Your gift helps carry the everyday costs of helping people come home.</span>
               </li>
               <li>
                 <span class="dot" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6L9 17l-5-5"/></svg></span>
@@ -2133,56 +2052,26 @@
           });
         }
 
-        /* Give page preview: tapping an amount card or chip, or
-           typing another amount, updates the preview summary.
-           Nothing is charged or sent — the button stays disabled
-           until online giving is connected. */
+        /* Give page preview: choosing one time or monthly, or
+           typing an amount, updates the preview summary. The
+           amount is whatever the giver wants — nothing is tied
+           to a specific use. Nothing is charged or sent — the
+           button stays disabled until online giving is connected. */
         var giveSummary = document.getElementById("give-summary");
         if (giveSummary) {
-          var giftCards = Array.prototype.slice.call(document.querySelectorAll(".gift-card"));
-          var amountChips = Array.prototype.slice.call(document.querySelectorAll(".amount-chip"));
           var freqButtons = Array.prototype.slice.call(document.querySelectorAll(".freq-toggle button"));
           var otherAmount = document.getElementById("give-other-amount");
-          var coverByAmount = {};
-          giftCards.forEach(function (card) {
-            coverByAmount[card.getAttribute("data-amount")] = card.getAttribute("data-cover");
-          });
-          coverByAmount["400"] = "a laptop for client sessions, applications, and resumes";
-          var giveState = { amount: 50, freq: "one-time" };
+          var giveState = { amount: null, freq: "one-time" };
 
           function renderGiveSummary() {
-            var amount = giveState.amount;
             var freqText = giveState.freq === "monthly" ? "monthly" : "one-time";
-            var cover = coverByAmount[String(amount)];
-            giveSummary.textContent = cover
-              ? "A $" + amount + " " + freqText + " gift helps cover " + cover + "."
-              : "A $" + amount + " " + freqText + " gift helps carry the everyday costs of this work.";
-            giftCards.forEach(function (card) {
-              card.setAttribute("aria-pressed", String(Number(card.getAttribute("data-amount")) === amount));
-            });
-            amountChips.forEach(function (chip) {
-              chip.setAttribute("aria-pressed", String(Number(chip.getAttribute("data-amount")) === amount));
-            });
+            giveSummary.textContent = giveState.amount
+              ? "A $" + giveState.amount + " " + freqText + " gift. Thank you."
+              : "Give whatever amount you want, one time or monthly.";
             freqButtons.forEach(function (button) {
               button.setAttribute("aria-pressed", String(button.getAttribute("data-freq") === giveState.freq));
             });
           }
-          function chooseAmount(amount) {
-            if (!amount || amount < 1) return;
-            giveState.amount = Math.round(amount);
-            if (otherAmount) otherAmount.value = "";
-            renderGiveSummary();
-          }
-          giftCards.forEach(function (card) {
-            card.addEventListener("click", function () {
-              chooseAmount(Number(card.getAttribute("data-amount")));
-            });
-          });
-          amountChips.forEach(function (chip) {
-            chip.addEventListener("click", function () {
-              chooseAmount(Number(chip.getAttribute("data-amount")));
-            });
-          });
           freqButtons.forEach(function (button) {
             button.addEventListener("click", function () {
               giveState.freq = button.getAttribute("data-freq");
@@ -2192,10 +2081,8 @@
           if (otherAmount) {
             otherAmount.addEventListener("input", function () {
               var value = Number(otherAmount.value);
-              if (value >= 1) {
-                giveState.amount = Math.round(value);
-                renderGiveSummary();
-              }
+              giveState.amount = value >= 1 ? Math.round(value) : null;
+              renderGiveSummary();
             });
           }
           renderGiveSummary();
