@@ -97,7 +97,8 @@
         .header-place::before { width: 30px; }
       }
       @media (max-width: 640px) {
-        .brand img { height: 64px; }
+        .site-header .wrap { padding-top: 14px; padding-bottom: 10px; }
+        .brand img { height: 58px; }
         .header-place { display: none; }
       }
 
@@ -109,11 +110,11 @@
       }
       .topnav .wrap {
         display: flex; flex-wrap: wrap; align-items: center;
-        gap: 4px 8px; padding-top: 8px; padding-bottom: 8px;
+        gap: 4px 8px; padding-top: 6px; padding-bottom: 6px;
       }
       .topnav a.nav-link {
-        display: inline-flex; align-items: center; min-height: 46px;
-        padding: 8px 10px; border-radius: 8px;
+        display: inline-flex; align-items: center; min-height: 36px;
+        padding: 5px 10px; border-radius: 8px;
         font-weight: 600; text-decoration: none; font-size: 0.97rem;
         color: var(--ink); border-bottom: 3px solid transparent;
         white-space: nowrap;
@@ -123,7 +124,7 @@
       /* Give stands out in gold, the way the homepage's main
          button does; Contact sits plainly beside it. */
       .topnav a.nav-give {
-        background: var(--gold); color: #2e1d02; padding: 8px 22px; border-bottom: none;
+        background: var(--gold); color: #2e1d02; padding: 5px 20px; border-bottom: none;
         margin-left: auto; font-weight: 700;
       }
       .topnav a.nav-give:hover { background: #efb84a; color: #2e1d02; }
@@ -131,13 +132,73 @@
         color: #2e1d02; border-bottom: none; box-shadow: inset 0 -3px 0 var(--purple-deep);
       }
       @media (max-width: 1020px) {
-        .topnav a.nav-link { padding: 7px 7px; font-size: 0.92rem; }
-        .topnav a.nav-give { padding: 7px 16px; }
+        .topnav a.nav-link { padding: 5px 7px; font-size: 0.92rem; }
+        .topnav a.nav-give { padding: 5px 16px; }
       }
+      /* Phone and small-tablet menu: eight slim pills with room
+         to breathe, in reading order —
+           Home        | Mission         | Who We Help
+           Services    | Federal Bonding
+           Get Started | Contact         | Give
+         Contact sits right in the menu where people look for it,
+         in the same slim oval as every other pill, with Give in
+         gold at the end of the row. Intake lives on the Get
+         Started page instead, as a large oval button, so this
+         menu never feels crowded. Deep purple here in light
+         mode and dark mode alike. The fuller menu, Intake
+         included, stays on wider screens. */
       @media (max-width: 820px) {
-        .topnav .wrap { justify-content: flex-start; gap: 2px 3px; }
-        .topnav a.nav-link { padding: 6px 7px; font-size: 0.9rem; min-height: 42px; }
-        .topnav a.nav-give { padding: 6px 16px; margin-left: 0; }
+        .topnav .wrap {
+          display: grid;
+          grid-template-columns: repeat(6, minmax(0, 1fr));
+          gap: 8px;
+          padding: 10px 16px 12px;
+        }
+        .topnav a.nav-link {
+          grid-column: span 2;
+          justify-content: center; text-align: center;
+          min-height: 36px; padding: 4px 5px;
+          font-size: clamp(0.82rem, 3.6vw, 0.95rem);
+          letter-spacing: -0.01em;
+          line-height: 1.1; white-space: nowrap;
+          background: #3a1773;
+          border: 1px solid rgba(167, 139, 250, 0.38);
+          border-radius: 999px;
+        }
+        .topnav a.nav-link:hover { color: #ffffff; border-color: rgba(143, 208, 242, 0.75); }
+        .topnav a.nav-link[aria-current="page"],
+        .topnav a.nav-link.nav-parent-current {
+          background: #45207f; color: #ffffff;
+          border-color: var(--gold);
+          box-shadow: inset 0 0 0 1px var(--gold);
+        }
+        /* The middle row holds two wider pills. */
+        .topnav a.nav-half { grid-column: span 3; }
+        /* Intake is reached from Get Started here. */
+        .topnav a.nav-phone-hide { display: none; }
+        /* Bottom row reads Get Started | Contact | Give, even
+           though Contact follows Give in the wider menu. */
+        .topnav a.nav-contact { order: 1; }
+        .topnav a.nav-give {
+          order: 2;
+          margin-left: 0; padding: 3px 5px;
+          background: var(--gold); color: #2e1d02;
+          border-color: var(--gold);
+        }
+        .topnav a.nav-give:hover { background: #efb84a; color: #2e1d02; border-color: #efb84a; }
+        .topnav a.nav-give[aria-current="page"] {
+          background: var(--gold); color: #2e1d02;
+          border-color: #ffffff;
+          box-shadow: inset 0 0 0 1px #ffffff;
+        }
+        /* Shorter label so every pill sits on one tidy line:
+           "Mission" for Our Mission. The full name stays on
+           wider screens. */
+        .topnav .nav-extra { display: none; }
+      }
+      @media (max-width: 380px) {
+        .topnav .wrap { gap: 7px; padding-left: 14px; padding-right: 14px; }
+        .topnav a.nav-link { padding: 4px 3px; }
       }
 
       /* ---------- Hero ---------- */
@@ -570,28 +631,6 @@
       .mission-photo img { width: 100%; height: 340px; object-fit: cover; }
       @media (max-width: 899px) { .mission-photo img { height: 260px; } }
 
-      /* ---------- Home explore: editorial index rows ---------- */
-      .explore { padding: 64px 0 76px; }
-      .explore h2 { font-size: clamp(1.9rem, 5vw, 2.5rem); margin-bottom: 10px; }
-      .explore-intro { color: var(--ink-soft); max-width: 40em; margin-bottom: 30px; font-size: 1.08rem; }
-      .explore-list { border-top: 1px solid var(--card-border); }
-      .explore-card {
-        display: grid; grid-template-columns: 52px 1fr auto; gap: 8px 20px; align-items: center;
-        padding: 24px 14px; text-decoration: none; color: var(--ink);
-        border-bottom: 1px solid var(--card-border);
-        transition: background 0.15s ease;
-      }
-      .explore-card:hover, .explore-card:focus-visible { background: var(--paper); }
-      .explore-num { font-family: var(--serif); font-style: italic; font-size: 1.25rem; color: var(--gold-deep); }
-      .explore-title { display: block; font-family: var(--serif); font-size: 1.5rem; font-weight: 600; line-height: 1.2; }
-      .explore-text { display: block; color: var(--ink-soft); margin-top: 3px; }
-      .explore-go { font-size: 1.5rem; color: var(--purple); transition: transform 0.15s ease; }
-      .explore-card:hover .explore-go { transform: translateX(4px); }
-      @media (max-width: 560px) {
-        .explore-card { grid-template-columns: 38px 1fr auto; padding: 20px 6px; }
-        .explore-title { font-size: 1.32rem; }
-      }
-
       /* Next-page link */
       .page-next { margin-top: 44px; }
       .page-next a {
@@ -675,8 +714,9 @@
         line-height: 1.45; color: var(--ink);
       }
       .bonding-copy { margin-top: 20px; font-size: 1.1rem; color: var(--ink-soft); }
-      .bonding-facts { margin-top: 10px; }
-      .bonding-link { margin-top: 30px; }
+      .bonding-actions {
+        display: flex; flex-wrap: wrap; gap: 14px; margin-top: 30px;
+      }
 
       /* Steps */
       .steps-grid { display: grid; gap: 34px; margin-top: 6px; }
@@ -698,6 +738,45 @@
       .steps-photo img { width: 100%; height: 270px; object-fit: cover; }
       .steps-photo figcaption { padding: 14px 18px; color: var(--ink-soft); font-size: 0.98rem; }
       figure { margin: 0; }
+
+      /* Get Started: Intake and Contact as two large, slim ovals,
+         so they are easy to find without crowding the phone menu. */
+      .start-actions {
+        display: grid; gap: 16px; margin: -6px 0 46px;
+      }
+      @media (min-width: 760px) { .start-actions { grid-template-columns: 1fr 1fr; gap: 20px; } }
+      .start-action {
+        display: flex; align-items: center; gap: 18px;
+        min-height: 76px; padding: 16px 30px;
+        border-radius: 999px; text-decoration: none;
+        border: 1.5px solid transparent;
+        transition: background 0.15s ease, border-color 0.15s ease;
+      }
+      .start-action-text { flex: 1; min-width: 0; }
+      .start-action-title {
+        display: block; font-family: var(--serif);
+        font-size: 1.42rem; font-weight: 600; line-height: 1.15;
+        white-space: nowrap;
+      }
+      .start-action-sub { display: block; margin-top: 3px; font-size: 0.98rem; line-height: 1.4; }
+      .start-action-go { flex: 0 0 auto; font-size: 1.45rem; transition: transform 0.15s ease; }
+      .start-action:hover .start-action-go { transform: translateX(4px); }
+      .start-action-intake { background: var(--gold); color: #2e1d02; }
+      .start-action-intake:hover { background: #efb84a; }
+      .start-action-intake .start-action-sub { color: #5c4303; }
+      .start-action-contact {
+        background: var(--purple-soft); color: #ffffff;
+        border-color: rgba(143, 208, 242, 0.55);
+      }
+      .start-action-contact:hover { background: #50268f; border-color: var(--blue); }
+      .start-action-contact .start-action-sub { color: var(--ink-soft); }
+      .start-action-contact .start-action-go { color: var(--blue-light); }
+      @media (max-width: 560px) {
+        .start-actions { gap: 14px; margin-bottom: 40px; }
+        .start-action { min-height: 72px; padding: 14px 24px; gap: 14px; }
+        .start-action-title { font-size: 1.3rem; }
+        .start-action-sub { font-size: 0.94rem; }
+      }
 
       /* Contact */
       .contact { background: var(--purple-deep); color: #fff; }
@@ -982,6 +1061,175 @@
       footer { background: var(--purple-ink); color: #cfc4ee; padding: 56px 0 44px; }
       .foot-logo img { width: min(460px, 88vw); height: auto; }
       .foot-tag { margin-top: 16px; font-family: var(--serif); font-style: italic; font-size: 1.15rem; color: #e9e2fa; max-width: 26em; }
+
+      /* ---------- Phone polish (640px and under) ----------
+         The desktop page feels clean because its menu is plain
+         text with one gold Give button, its headings have room
+         around them, and nothing tall follows you as you scroll.
+         This block gives the phone the same feel without touching
+         wider screens or any wording: the logo centers, the menu
+         drops its eight bordered pills for plain text in the same
+         rows and order (only the current page and gold Give are
+         filled), and the menu no longer sticks to the top taking
+         a third of the screen. Headings step down a size, sections
+         and cards get calmer padding, photos sit a little shorter,
+         buttons stretch full width where a thumb expects them,
+         and the drifting objects thin out so a small screen never
+         feels busy. Deep purple throughout, as everywhere. */
+      @media (max-width: 640px) {
+        body { font-size: 1rem; line-height: 1.62; }
+        .wrap { padding-left: 20px; padding-right: 20px; }
+
+        /* Header + menu */
+        .site-header .wrap { justify-content: center; padding: 18px 20px 4px; }
+        .brand img { height: 54px; }
+        .topnav { position: static; border-bottom-color: rgba(224, 163, 46, 0.35); }
+        .topnav .wrap { gap: 2px 6px; padding: 8px 14px 14px; }
+        .topnav a.nav-link {
+          min-height: 44px; padding: 4px 2px;
+          font-size: clamp(0.86rem, 4vw, 0.95rem);
+          background: transparent; border: none; border-radius: 999px;
+          color: #e9e2fa;
+        }
+        .topnav a.nav-link:hover { color: #ffffff; }
+        .topnav a.nav-link[aria-current="page"],
+        .topnav a.nav-link.nav-parent-current {
+          background: #45207f; color: #ffffff; box-shadow: none;
+        }
+        .topnav a.nav-give { background: var(--gold); color: #2e1d02; padding: 4px 2px; }
+        .topnav a.nav-give:hover { background: #efb84a; color: #2e1d02; }
+        .topnav a.nav-give[aria-current="page"] {
+          background: var(--gold); color: #2e1d02;
+          box-shadow: inset 0 0 0 2px #ffffff;
+        }
+
+        /* Hero */
+        .hero { min-height: 0; }
+        .hero-inner { padding: 42px 20px 58px; }
+        .hero-place { margin-bottom: 16px; font-size: 0.78rem; letter-spacing: 0.14em; }
+        .hero-place::before { width: 32px; }
+        .hero h1 { font-size: 2.35rem; line-height: 1.16; }
+        .hero-mission { margin-top: 16px; font-size: 1.04rem; line-height: 1.65; }
+        .hero-actions { margin-top: 26px; }
+        .hero-actions .btn { width: 100%; min-height: 56px; }
+        .hero-credit { right: 20px; bottom: 12px; font-size: 0.78rem; }
+
+        /* Sections and headings */
+        section, .mission { padding: 44px 0; }
+        .section-head { margin-bottom: 26px; }
+        .section-head h1, .section-head h2,
+        .mission h1, .contact h1 { font-size: 1.95rem; }
+        .section-head p { margin-top: 12px; font-size: 1.04rem; }
+        .rule { width: 44px; margin-bottom: 16px; }
+        .page-next { margin-top: 32px; }
+        .page-next a {
+          display: flex; width: 100%; justify-content: center; min-height: 54px;
+        }
+
+        /* Mission + Who We Help */
+        .mission-banner img { height: clamp(200px, 54vw, 300px); }
+        .mission-banner figcaption { right: 16px; bottom: 12px; font-size: 0.78rem; }
+        .mission-grid, .about-grid { gap: 26px; }
+        .mission h1 { margin-bottom: 16px; }
+        .mission blockquote { font-size: 1.32rem; line-height: 1.45; }
+        .mission-facts { margin-top: 22px; }
+        .mission-facts li { padding: 11px 0; }
+        .mission-photo img, .about-photo img { height: 210px; }
+        .about-copy p { font-size: 1.02rem; }
+        .promises { margin-top: 20px; }
+        .promises li { padding: 13px 2px; font-size: 1rem; }
+
+        /* Services */
+        .services-grid { gap: 14px; }
+        .service-card { padding: 24px 20px; gap: 10px; border-radius: 16px; }
+        .service-card::after { top: 20px; right: 20px; font-size: 1.1rem; }
+        .service-icon { width: 46px; height: 46px; }
+        .service-icon svg { width: 22px; height: 22px; }
+        .service-name { font-size: 0.78rem; }
+        .service-card h3 { font-size: 1.32rem; }
+        .service-card p { font-size: 1rem; }
+
+        /* Federal Bonding */
+        .bonding-panel { padding: 26px 20px; border-radius: 16px; }
+        .bonding-lead { font-size: 1.22rem; }
+        .bonding-copy { margin-top: 16px; font-size: 1.02rem; }
+        .bonding-actions { gap: 10px; margin-top: 24px; }
+        .bonding-actions .btn { width: 100%; min-height: 54px; }
+
+        /* Get Started */
+        .start-actions { gap: 12px; margin-bottom: 36px; }
+        .start-action { min-height: 68px; padding: 14px 22px; }
+        .start-action-title { font-size: 1.24rem; }
+        .start-action-sub { font-size: 0.92rem; }
+        .steps-grid { gap: 24px; }
+        .step { padding-top: 16px; }
+        .step-num { font-size: 2rem; margin-bottom: 10px; }
+        .step h3 { font-size: 1.28rem; }
+        .steps-photos { gap: 16px; margin-top: 36px; }
+        .steps-photo img { height: 200px; }
+        .steps-photo figcaption { padding: 12px 16px; font-size: 0.94rem; }
+
+        /* Forms: Contact + Intake */
+        .contact .lead { font-size: 1.04rem; }
+        .contact-grid { margin-top: 26px; gap: 12px; }
+        .contact-item { padding: 18px; }
+        .contact-value { font-size: 1.28rem; overflow-wrap: anywhere; }
+        .contact-sub { font-size: 0.96rem; overflow-wrap: anywhere; }
+        .contact-form-panel { margin-top: 20px; padding: 24px 18px; border-radius: 16px; }
+        .contact-form-panel h2 { font-size: 1.5rem; }
+        .contact-form { margin-top: 20px; gap: 16px; }
+        .form-row { gap: 16px; }
+        .form-field input, .form-field select, .form-field textarea {
+          min-height: 52px; padding: 12px 14px; font-size: 1rem;
+        }
+        .form-field textarea { min-height: 130px; }
+        .form-submit, .intake-submit { width: 100%; min-height: 56px; }
+        .intake-form { gap: 16px; }
+        .intake-form fieldset { padding: 6px 16px 20px; border-radius: 16px; }
+        .intake-form legend { font-size: 1.28rem; }
+        .intake-grid { gap: 14px; }
+        .choices { gap: 8px; }
+        .choice { min-height: 50px; padding: 10px 12px; }
+        .cert-panel { padding: 20px; border-radius: 16px; }
+
+        /* Give */
+        .give { padding: 36px 0 52px; }
+        .give-grid { gap: 32px; }
+        .give h1 { font-size: 2rem; }
+        .give-lead { margin-top: 14px; font-size: 1.05rem; line-height: 1.65; }
+        .give-facts { margin-top: 20px; }
+        .give-facts li { padding: 11px 2px; font-size: 1rem; }
+        .qr-card { max-width: 380px; padding: 24px 18px 20px; }
+        .qr-card .qr-logo { width: min(230px, 80%); }
+        .qr-frame { max-width: 230px; margin-top: 18px; }
+        .qr-scan { margin-top: 16px; font-size: 1.3rem; }
+        .qr-note { font-size: 0.94rem; }
+        .give-bottom { gap: 16px; margin-top: 36px; }
+        .give-form-panel, .give-trust { padding: 24px 18px; }
+        .give-embed { padding: 16px 14px; }
+        .give-closing { margin-top: 36px; }
+        .give-closing blockquote { font-size: 1.3rem; }
+
+        /* Footer */
+        footer { padding: 38px 0 34px; }
+        .foot-logo img { width: min(270px, 78vw); }
+        .foot-tag { margin-top: 12px; font-size: 1.02rem; }
+
+        /* Drifting objects: fewer and smaller on a small screen,
+           still moving on every page, never crowding the words. */
+        .bird { width: 46px; }
+        .particle:nth-child(n+9) { display: none; }
+        .leaf:nth-child(n+7) { display: none; }
+        .butterfly { width: calc(var(--s) * 0.62); }
+        .butterfly:nth-child(n+4) { display: none; }
+        .petal:nth-child(n+7) { display: none; }
+        .heart:nth-child(n+6) { display: none; }
+        .feather:nth-child(n+4) { display: none; }
+        .key { width: calc(var(--s) * 0.6); }
+        .seed { width: calc(var(--s) * 0.7); }
+        .seed:nth-child(n+5) { display: none; }
+        .paper-plane { width: 38px; }
+      }
     </style>
   </head>
   <body>
@@ -998,14 +1246,14 @@
     <nav class="topnav" aria-label="Website pages">
       <div class="wrap">
         <a class="nav-link" href="#home" aria-current="page">Home</a>
-        <a class="nav-link" href="#mission">Our Mission</a>
+        <a class="nav-link" href="#mission" aria-label="Our Mission"><span class="nav-extra">Our&nbsp;</span>Mission</a>
         <a class="nav-link" href="#about">Who We Help</a>
-        <a class="nav-link" href="#services">Services</a>
-        <a class="nav-link" href="#federal-bonding">Federal Bonding</a>
+        <a class="nav-link nav-half" href="#services">Services</a>
+        <a class="nav-link nav-half" href="#federal-bonding">Federal Bonding</a>
         <a class="nav-link" href="#get-started">Get Started</a>
-        <a class="nav-link" href="#intake">Intake Application</a>
+        <a class="nav-link nav-phone-hide" href="#intake" aria-label="Intake Application">Intake<span class="nav-extra">&nbsp;Application</span></a>
         <a class="nav-link nav-give" href="#give">Give</a>
-        <a class="nav-link" href="#contact">Contact</a>
+        <a class="nav-link nav-contact" href="#contact">Contact</a>
       </div>
     </nav>
 
@@ -1047,14 +1295,11 @@
           <span class="hero-place">Augusta, Georgia</span>
           <h1 tabindex="-1">Coming home is the first step. <em>You don&rsquo;t have to take the next ones alone.</em></h1>
           <p class="hero-mission">
-            CALMS INC helps people in Augusta who are returning home after incarceration
-            get back into society &mdash; building skills, finding work, and moving forward
-            with dignity, one step at a time.
+            CALMS INC supports people returning home after incarceration, building skills,
+            finding work, and moving forward with dignity, one step at a time.
           </p>
           <div class="hero-actions">
             <a class="btn btn-gold" href="#services">See How We Can Help</a>
-            <a class="btn btn-outline" href="#mission">Our Mission</a>
-            <a class="btn btn-outline" href="#get-started">Get Started</a>
           </div>
         </div>
       </div>
@@ -1263,17 +1508,14 @@
         </div>
 
         <div class="bonding-panel">
-          <p class="bonding-lead">Worried an employer won&rsquo;t hire you because of your record? Or are you an employer thinking about giving somebody a second chance, but worried about the risk?</p>
-          <p class="bonding-copy">The key to that worry is the Federal Bonding Program, run by the Georgia Department of Labor.</p>
-          <p class="bonding-copy">It is free insurance from the U.S. Department of Labor. When an employer hires somebody with a record, the program gives the employer a $5,000 bond that covers the first six months on the job. If the employee steals or does something dishonest at work, the bond protects the employer.</p>
-          <ul class="promises bonding-facts">
-            <li><span class="dot" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6L9 17l-5-5"/></svg></span>It costs the employer and the worker nothing.</li>
-            <li><span class="dot" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6L9 17l-5-5"/></svg></span>There is no deductible.</li>
-            <li><span class="dot" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6L9 17l-5-5"/></svg></span>It covers theft, forgery, larceny, and embezzlement.</li>
-            <li><span class="dot" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6L9 17l-5-5"/></svg></span>It is not a bail bond or a court bond &mdash; it is job insurance for the employer.</li>
-          </ul>
-          <p class="bonding-copy">The bond takes away the employer&rsquo;s worry, so a record does not have to be the end of the conversation. If you are looking for work, you can tell an employer about the bond when you apply. If you are an employer, CALMS INC can explain how it works and help you connect with the Georgia Department of Labor to get a bond in place.</p>
-          <p class="bonding-link"><a class="btn btn-gold" href="https://dol.georgia.gov/federal-bonding-program" target="_blank" rel="noopener">Georgia Department of Labor &mdash; Federal Bonding Program &#8599;</a></p>
+          <p class="bonding-lead">Worried your record will keep an employer from giving you a chance? Or are you an employer who wants to give somebody a second chance, but still has concerns?</p>
+          <p class="bonding-copy">The Federal Bonding Program, run by the Georgia Department of Labor, can help address an employer&rsquo;s concerns about hiring someone with a record &mdash; so a record does not have to be the end of the conversation.</p>
+          <p class="bonding-copy">You don&rsquo;t have to figure it out on your own. CALMS INC can help you connect with the Georgia Department of Labor and its Federal Bonding Program.</p>
+          <p class="bonding-copy">Come to CALMS INC first. Reach out or get started, and Jermaine will help you learn whether the program may help in your situation and how to connect.</p>
+          <div class="bonding-actions">
+            <a class="btn btn-gold" href="#contact">Contact CALMS INC</a>
+            <a class="btn btn-outline" href="#get-started">Get Started</a>
+          </div>
         </div>
 
         <p class="page-next"><a href="#get-started">Next: Get Started &rarr;</a></p>
@@ -1300,6 +1542,23 @@
           <div class="rule"></div>
           <h1 tabindex="-1">Getting Started Is <span class="accent">Simple</span></h1>
           <p>No long forms to face alone, and no wrong first step. Here&rsquo;s all it takes:</p>
+        </div>
+
+        <div class="start-actions">
+          <a class="start-action start-action-intake" href="#intake">
+            <span class="start-action-text">
+              <span class="start-action-title">Intake Application</span>
+              <span class="start-action-sub">Ready to begin? Start here.</span>
+            </span>
+            <span class="start-action-go" aria-hidden="true">&rarr;</span>
+          </a>
+          <a class="start-action start-action-contact" href="#contact">
+            <span class="start-action-text">
+              <span class="start-action-title">Contact Us</span>
+              <span class="start-action-sub">Questions first? Say hello.</span>
+            </span>
+            <span class="start-action-go" aria-hidden="true">&rarr;</span>
+          </a>
         </div>
 
         <div class="steps-grid">
@@ -1331,8 +1590,6 @@
           <figcaption>Your resume, built with help &mdash; on paper and on the computer.</figcaption>
         </figure>
         </div>
-
-        <p class="page-next"><a href="#intake">Next: Fill Out the Intake Application &rarr;</a></p>
       </div>
     </section>
 
@@ -1845,6 +2102,13 @@
             } else {
               link.removeAttribute("aria-current");
             }
+            /* On phones Intake sits under Get Started, so that
+               pill stays lit while the Intake page is open.
+               Contact has its own pill, so it lights itself. */
+            link.classList.toggle(
+              "nav-parent-current",
+              link.getAttribute("href") === "#get-started" && id === "intake"
+            );
           });
           if (active && active.getAttribute("data-title")) {
             document.title = active.getAttribute("data-title");
