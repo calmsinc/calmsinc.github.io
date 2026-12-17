@@ -857,6 +857,12 @@
 
       /* Intake application */
       .intake-form { display: grid; gap: 22px; margin-top: 8px; }
+      .privacy-note {
+        border: 1px solid var(--card-border); border-radius: 14px;
+        background: var(--purple-soft); padding: 22px 26px;
+        color: var(--ink-soft); font-size: 1.02rem; line-height: 1.65;
+      }
+      @media (max-width: 560px) { .privacy-note { padding: 18px; } }
       .intake-form fieldset {
         margin: 0; border: 1px solid var(--card-border); border-radius: 14px;
         background: var(--paper); box-shadow: var(--shadow);
@@ -1473,7 +1479,7 @@
               and know-how into a clear, honest resume that shows employers what you
               can do, so your story works for you instead of against you.
             </p>
-            <p class="partner-note">Offered in cooperation with 2nd Chance of Augusta.</p>
+            <p class="partner-note">Offered in cooperation with the Augusta Second Chance Desk.</p>
           </article>
 
           <article class="service-card c-coral">
@@ -1485,11 +1491,11 @@
             <p>
               A charge from the past shouldn&rsquo;t close every door in your future.
               We&rsquo;ll help you understand what expungement means, in plain language,
-              connect you with the Second Chance Desk of Augusta for expungement, and help
-              you get ready to apply &mdash; what to gather and what to expect. The Second
-              Chance Desk meets the first Wednesday of every month, takes applications, and
-              chooses who they will work with. Expungement itself is handled by the Second
-              Chance Desk of Augusta, not by CALMS INC. We are not lawyers, and this is
+              connect you with the Augusta Second Chance Desk for expungement, and help
+              you get ready to apply &mdash; what to gather and what to expect. The Augusta
+              Second Chance Desk meets the first Wednesday of every month, takes applications, and
+              chooses who they will work with. Expungement itself is handled by the Augusta
+              Second Chance Desk, not by CALMS INC. We are not lawyers, and this is
               not legal advice.
             </p>
           </article>
@@ -1517,7 +1523,7 @@
 
         <div class="bonding-panel">
           <p class="bonding-lead">Worried your record will keep an employer from giving you a chance? Or are you an employer who wants to give somebody a second chance, but still has concerns?</p>
-          <p class="bonding-copy">The Federal Bonding Program, run by the Georgia Department of Labor, can help address an employer&rsquo;s concerns about hiring someone with a record &mdash; so a record does not have to be the end of the conversation.</p>
+          <p class="bonding-copy">The Federal Bonding Program is a U.S. Department of Labor program, offered in Georgia through the Georgia Department of Labor. It can ease an employer&rsquo;s worry about hiring someone with a record.</p>
           <p class="bonding-copy">You don&rsquo;t have to figure it out on your own. CALMS INC can help you connect with the Georgia Department of Labor and its Federal Bonding Program.</p>
           <p class="bonding-copy">Come to CALMS INC first. Reach out or get started, and Jermaine will help you learn whether the program may help in your situation and how to connect.</p>
           <div class="bonding-actions">
@@ -1627,6 +1633,8 @@
           <input type="hidden" name="_template" value="table" />
           <input type="text" name="_honey" tabindex="-1" autocomplete="off" aria-hidden="true" style="display:none" />
 
+          <p class="privacy-note">Your privacy matters to us. What you share here is used only to help CALMS INC connect you with the right services. We keep it private, we do not sell it, and we do not share it with anyone outside CALMS INC without your say-so, except where the law requires it or a partner program (like the Augusta Second Chance Desk) needs it to help you. Answer only what you are comfortable with. You can skip anything marked optional.</p>
+
           <fieldset>
             <legend><span class="legend-num">1.</span> Personal Information</legend>
             <div class="intake-grid">
@@ -1635,7 +1643,7 @@
                 <input id="intake-name" name="Name" type="text" autocomplete="name" required />
               </div>
               <div class="form-field">
-                <label for="intake-date">Date <span class="req" aria-hidden="true">*</span></label>
+                <label for="intake-date">Today&rsquo;s date <span class="req" aria-hidden="true">*</span></label>
                 <input id="intake-date" name="Date" type="date" required />
               </div>
               <div class="form-field span-2">
@@ -1670,7 +1678,7 @@
 
             <div class="intake-grid">
               <div class="form-field">
-                <label for="intake-ethnicity">Ethnicity</label>
+                <label for="intake-ethnicity">Ethnicity (optional)</label>
                 <select id="intake-ethnicity" name="Ethnicity">
                   <option value="">Select ethnicity</option>
                   <option value="White">White</option>
@@ -1679,7 +1687,7 @@
                   <option value="Multi-Racial">Multi-Racial</option>
                   <option value="Asian">Asian</option>
                   <option value="Native American">Native American</option>
-                  <option value="Native / Other Pacific Islander">Native / Other Pacific Islander</option>
+                  <option value="Native Hawaiian or Other Pacific Islander">Native Hawaiian or Other Pacific Islander</option>
                   <option value="Other">Other</option>
                   <option value="Unknown / Unreported">Unknown / Unreported</option>
                 </select>
@@ -1687,7 +1695,7 @@
             </div>
 
             <fieldset class="choice-group">
-              <legend>Sex</legend>
+              <legend>Sex (optional)</legend>
               <div class="choices choices-short">
                 <label class="choice"><input type="radio" name="Sex" value="Male" /> Male</label>
                 <label class="choice"><input type="radio" name="Sex" value="Female" /> Female</label>
@@ -1696,7 +1704,7 @@
 
             <div class="intake-grid">
               <div class="form-field">
-                <label for="intake-pronouns">Pronouns</label>
+                <label for="intake-pronouns">Pronouns (optional)</label>
                 <select id="intake-pronouns" name="Pronouns">
                   <option value="">Select pronouns</option>
                   <option value="She / Her">She / Her</option>
@@ -1709,7 +1717,7 @@
 
             <div class="intake-grid">
               <div class="form-field">
-                <label for="intake-marital-status">Marital Status</label>
+                <label for="intake-marital-status">Marital Status (optional)</label>
                 <select id="intake-marital-status" name="Marital Status">
                   <option value="">Select marital status</option>
                   <option value="Single">Single</option>
@@ -1854,7 +1862,7 @@
                   <option value="Soft Skills">Soft Skills</option>
                   <option value="Job Application Help">Job Application Help</option>
                   <option value="Resume Assistance">Resume Assistance</option>
-                  <option value="Expungement Referral (Second Chance Desk of Augusta)">Expungement Referral (Second Chance Desk of Augusta)</option>
+                  <option value="Expungement Referral (Augusta Second Chance Desk)">Expungement Referral (Augusta Second Chance Desk)</option>
                   <option value="Career Services">Career Services</option>
                 </select>
               </div>
@@ -1865,7 +1873,7 @@
             <h2>7. Certification</h2>
             <label class="cert-check" for="intake-certification">
               <input id="intake-certification" name="Certification" type="checkbox" value="Agreed" required />
-              <span>I approve the release of information to CALMS INC. I certify that the information provided above is true to the best of my knowledge. I am aware that such information is subject to review and verification and that I may have to provide documents to support this application. I am aware that if I am deemed ineligible after enrolling, my termination may be immediate. I understand that the Program requires regular follow-up for 12 months after program completion and I agree to cooperate with such inquiries from a CALMS INC staff member. <span class="req" aria-hidden="true">*</span></span>
+              <span>I give CALMS INC permission to use the information on this form to help me with services. I confirm that what I have written is true to the best of my knowledge. I understand that CALMS INC may ask me for documents to support my application, and that if my situation changes or I am not eligible for a service, CALMS INC will talk with me about it. I agree that a CALMS INC team member may check in with me for 12 months after I finish, so we can see how I am doing and what else I need. <span class="req" aria-hidden="true">*</span></span>
             </label>
           </div>
 
@@ -1906,7 +1914,7 @@
               I&rsquo;m Jermaine Bennett, founder of CALMS INC. Here in Augusta, we help people
               coming home after prison or jail rebuild their lives &mdash; soft skills, job
               applications, resumes, a connection to the Federal Bonding Program through the
-              Georgia Department of Labor, and referrals to the Second Chance Desk of Augusta
+              Georgia Department of Labor, and referrals to the Augusta Second Chance Desk
               for expungement help.
             </p>
             <p class="give-lead">
@@ -2017,20 +2025,21 @@
         <div class="rule"></div>
         <h1 tabindex="-1">Talk to <span class="accent">Us</span></h1>
         <p class="lead">
-          Ready to take the first step &mdash; for yourself or for someone you love?
-          We&rsquo;d be glad to hear from you. Reach out any time.
+          Whether you are coming home yourself or reaching out for someone you love,
+          we would be glad to hear from you. You do not need the right words. Just say hello.
         </p>
 
         <div class="contact-grid">
           <div class="contact-item contact-span">
             <span class="label">
               <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0z"/><circle cx="12" cy="10" r="3"/></svg>
-              Where We Are
+              Mailing Address
             </span>
             <address class="contact-value">3784 Freeman Drive, Martinez, GA</address>
             <span class="contact-sub">Augusta, Georgia</span>
             <span class="contact-sub">Charity ID: 99-3744183</span>
             <span class="contact-sub">Email: <a href="mailto:bennettj.calmsgroup@gmail.com">bennettj.calmsgroup@gmail.com</a></span>
+            <span class="contact-sub">We do not have a public office yet, so please email first and we will find a time and place to meet.</span>
           </div>
         </div>
 
