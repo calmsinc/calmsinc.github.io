@@ -1,3 +1,3 @@
 User-agent: *
 Allow: /
-Sitemap: https://calmsinc.github.io/sitemap.xml
+Sitemap: https://calmsinc.org/sitemap.xml
